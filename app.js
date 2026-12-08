@@ -55,7 +55,7 @@
     set('#home .lead', 'Читайте материал урока и повторяйте тему по вопросам. Тесты проходят в Едином реестре тестов по личному коду.');
     set('#home .teacher .eyebrow', 'Для преподавателя');
     set('#home .teacher h2', 'Архив результатов');
-    set('#home .teacher > p:nth-of-type(2)', 'Выберите урок и группу, затем отправьте ученику готовую ссылку.');
+    set('#home .teacher div:first-of-type p:first-child', 'Журнал ранее выполненных работ сохранён.');
     label('#home .teacher label:nth-of-type(1)', 'Урок');
     label('#home .teacher label:nth-of-type(2)', 'Группа');
     set('#copyLinkBtn', 'Скопировать ссылку');
