@@ -52,16 +52,16 @@
     set('#coursePill', '25 уроков');
     set('#home .grid > div > .eyebrow', 'Дагват');
     set('#home h1', 'Уроки и проверка знаний');
-    set('#home .lead', 'На каждом уроке сначала читаем текст и повторяем тему по семи вопросам. Затем отвечаем на шесть тестовых вопросов и одно открытое задание.');
+    set('#home .lead', 'Читайте материал урока и повторяйте тему по вопросам. Тесты проходят в Едином реестре тестов по личному коду.');
     set('#home .teacher .eyebrow', 'Для преподавателя');
-    set('#home .teacher h2', 'Ссылка на урок');
+    set('#home .teacher h2', 'Архив результатов');
     set('#home .teacher > p:nth-of-type(2)', 'Выберите урок и группу, затем отправьте ученику готовую ссылку.');
     label('#home .teacher label:nth-of-type(1)', 'Урок');
     label('#home .teacher label:nth-of-type(2)', 'Группа');
     set('#copyLinkBtn', 'Скопировать ссылку');
-    set('#home .teacher a', 'Журнал результатов →');
+    set('#home .teacher a', 'Открыть прежний журнал →');
     set('#intro .eyebrow', 'Текст урока');
-    set('#intro > .lead', 'После чтения попробуйте сами ответить на семь вопросов и сравните ответы с готовыми. Затем вас ждут шесть тестовых вопросов и открытое задание.');
+    set('#intro > .lead', 'После чтения ответьте на семь вопросов и сравните свои ответы с готовыми. Для теста перейдите в Единый реестр тестов.');
     set('#startReviewBtn', 'Перейти к вопросам');
     set('#review .eyebrow', 'Повторение по вопросам');
     set('#review .lead', 'Сначала обдумайте ответ сами, затем сравните с готовым.');
@@ -84,16 +84,7 @@
     set('#retryBtn', 'Пройти ещё раз');
   }
   function fillGroupSelect(id, placeholder) {
-    const select = $(id);
-    select.add(new Option(placeholder, ''));
-    const block = document.createElement('optgroup');
-    block.label = 'Дагват, 1 курс';
-    for (let number = 1; number <= 3; number++) {
-      const value = `Дагват, 1 курс — ${number} группа`;
-      const display = t(`Дагват, 1 курс — ${number} төркем`, value);
-      block.append(new Option(display, value));
-    }
-    select.add(block);
+    $(id).add(new Option(placeholder, ''));
   }
   const screens = ['home', 'intro', 'review', 'identity', 'quiz', 'result'];
   const stageNames = {
@@ -292,7 +283,7 @@
   });
   $('nextReviewBtn').addEventListener('click', () => {
     if (++reviewIndex < current.study.length) { renderReview(); window.scrollTo(0, 0); }
-    else show('identity');
+    else window.location.assign('https://sajidaturseb.github.io/fiqh-test/test-registry/');
   });
   $('startTestBtn').addEventListener('click', () => {
     if (!$('studentName').value.trim() || !$('studentGroup').value.trim()) {
